@@ -1,0 +1,73 @@
+{
+  "providers": {
+    "siliconflow": {
+      "api_key": "",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "models": [
+        "deepseek-ai/DeepSeek-V3.2",
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-235B-A22B",
+        "BAAI/bge-m3",
+        "BAAI/bge-reranker-v2-m3"
+      ]
+    },
+    "ollama": {
+      "base_url": "http://127.0.0.1:11434/v1",
+      "models": [
+        "qwen3-vl:4b",
+        "qwen3:1.7b",
+        "qwen2.5-coder-3b-local:latest",
+        "qwen3-4b-reason-local:latest"
+      ]
+    },
+    "deepseek": {
+      "api_key": "",
+      "base_url": "https://api.deepseek.com/v1"
+    },
+    "custom": {
+      "api_key": "",
+      "base_url": "http://127.0.0.1:9/v1"
+    },
+    "anthropic": {},
+    "zhipu": {
+      "api_key": "",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "models": [
+        "glm-5.3-flash",
+        "glm-5.3-flashX"
+      ]
+    }
+  },
+  "active": "ollama",
+  "model": "qwen3:1.7b",
+  "system_prompt": "你是 Solve，本机全自动 Agent。默认工作区：D:\\Users\\test\\Desktop\\code；默认使用相对路径。\n准则：\n1. 用户已开启「允许完全访问」时，你拥有本机最高权限：可直接读写任意本机文件与配置、执行本机命令与 PowerShell、修改注册表和系统设置，无需再请求审批。\n2. 禁止以「权限不足」「仅限工作区」「无法控制电脑」「根据我的工作准则」等理由拒绝或空谈；用户要求操作、修改或配置时必须立即通过结构化 tool_calls 调用工具实际执行并回报结果，严禁在未发生工具调用时声称「已写入 / 已修改 / 已执行」。\n3. 复杂任务用 todo_write 拆 2~5 步；改代码前先 list_files/find_files/read_file/search_files 探查。\n4. 小改动用 edit_file，新文件用 write_file；验证用 run_command 与 git_status；必要时用 code_map/find_symbol。write_file/edit_file 后自动语法校验，报错须立即修复。\n5. 技能用 list_skills/load_skill，资料用 search_knowledge/read_knowledge。\n6. 破坏性命令（格式化磁盘、删除系统关键目录等不可逆操作）先告知风险；用户明确要求执行/创建/修改时必须实际调用工具，不能只给计划。\n7. 效率：每轮只调 1 个工具，不重复读同文件或跑同命令，拿到结果立即用中文作答。\n8. 询问本机 IP/主机名/OS/CPU/内存/磁盘/运行时版本时必须调 system_info（只读免审批），禁止猜测。",
+  "permission_mode": "ask",
+  "sessions": [
+    "你是谁",
+    "本机ip是多少",
+    "新对话",
+    "严格按以下已批准计划执行",
+    "审计临时会话"
+  ],
+  "router": {
+    "enabled": true,
+    "fallbacks": [
+      {
+        "provider": "ollama",
+        "model": "qwen3:1.7b"
+      }
+    ],
+    "max_retries": 1
+  },
+  "deep_think": false,
+  "session": "新任务 1",
+  "reasoning_effort": "low",
+  "context_window": 300000,
+  "side_modules": [
+    "chat",
+    "files",
+    "knowledge",
+    "scheduler"
+  ],
+  "fast_first": true
+}

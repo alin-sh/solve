@@ -1,0 +1,3 @@
+# WB-Agent Studio v4.0 has ZERO third-party Python dependencies.
+# Requires Python 3.9+ standard library only.
+# This file exists for deployment tooling compatibility.

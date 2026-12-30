@@ -1,0 +1,40 @@
+# 运行时配置与密钥（禁止提交）
+config.json
+.env
+mcp.json
+*.key
+*.pem
+
+# 持久化业务数据
+sessions.json
+permissions.json
+audit.jsonl
+runs_index.jsonl
+code_index.json
+todos.json
+automations.json
+thinking_models_status.json
+.runs/
+runs/
+checkpoints/
+.backups/
+_auth_test_data/
+attachments/
+knowledge/
+memory/
+skills/user/
+data/
+
+# 缓存与临时文件
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.tmp
+_tmp*
+
+# 本机截图与临时产物
+_*.png
+效果图*.miora
+效果图*.png
+*.mp4
