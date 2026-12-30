@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 rem ===================================================================
-rem  Solve v4.0 - One-click Launcher (Windows)
+rem  Solve Code v5.5 - One-click Launcher (Windows)
 rem ===================================================================
 set "APP_DIR=%~dp0"
 set "ROOT=%~dp0.."
@@ -19,8 +19,8 @@ if not defined OLLAMA_FLASH_ATTENTION set "OLLAMA_FLASH_ATTENTION=1"
 if not defined OLLAMA_KV_CACHE_TYPE set "OLLAMA_KV_CACHE_TYPE=q8_0"
 if not defined OLLAMA_KEEP_ALIVE set "OLLAMA_KEEP_ALIVE=60m"
 
-echo [Solve] Work root : %WB_WORK_ROOT%
-echo [Solve] App dir   : %APP_DIR%
+echo [Solve Code] Work root : %WB_WORK_ROOT%
+echo [Solve Code] App dir   : %APP_DIR%
 
 where python >nul 2>&1
 if errorlevel 1 (
@@ -45,7 +45,7 @@ if errorlevel 1 (
     echo       Ollama is online.
 )
 
-echo [2/2] Starting Solve on http://%WB_HOST%:%WB_PORT% ...
+echo [2/2] Starting Solve Code on http://%WB_HOST%:%WB_PORT% ...
 cd /d "%APP_DIR%"
 if "%WB_HOST%"=="127.0.0.1" start "" "http://localhost:%WB_PORT%/"
 python server.py

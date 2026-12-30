@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Solve · 多模型本地编码 Agent 工作台">
+<meta name="description" content="Solve Code · 开源本地优先编码 Agent，对标 Claude Code / Codex，零 Key 多模型、MCP 原生、内置 IDE">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Solve · 本地智能工作台</title>
+<title>Solve Code · 开源编码 Agent</title>
 <style>
 :root{
   /* 三级明度层次：图标栏 → 侧栏 → 画布 → 悬浮卡片 */
@@ -838,7 +838,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
     <div class="pbody" id="pBody"></div>
     <div class="side-user" id="sideUser">
       <button class="savatar" id="userBtn" onclick="openUserMenu(event)" title="账号与设置">S</button>
-      <div class="sutxt"><b>本地工作台</b><small>全链路本地运行 · 数据不上传</small></div>
+      <div class="sutxt"><b>Solve Code</b><small>开源编码 Agent · 零 Key 多模型</small></div>
       <button class="saction" onclick="openSettings('modules')" title="全部功能与设置"><svg class="ic"><use href="#i-hub"/></svg></button>
     </div>
   </aside>
@@ -1518,7 +1518,7 @@ function openSessionMenu(e,s){
 function openUserMenu(e){
   e.stopPropagation();
   const M=$('userMenu');
-  M.innerHTML=`<div class="umenu-head"><div class="uav">S</div><div><b>Solve 本地工作台</b><small>全链路本地运行 · 数据不上传</small></div></div>
+  M.innerHTML=`<div class="umenu-head"><div class="uav">S</div><div><b>Solve Code</b><small>开源编码 Agent · 零 Key 多模型</small></div></div>
     <button class="umenu-item" data-u="settings">${ico('hub')}设置</button>
     <button class="umenu-item" data-u="models">${ico('spark')}本地模型中心 <small>${(DATA.providers.ollama?.models||[]).length} 个</small></button>
     <button class="umenu-item" data-u="ws">${ico('files')}工作区路径 <small>${esc((WORKSPACE_ROOT||'').split('\\').pop()||'')}</small></button>

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Solve · 本地智能工作台：多模型编码 Agent（零第三方依赖）"""
+"""Solve Code · 开源本地优先编码 Agent（零第三方依赖）"""
 import v5_core
 import rag_core
 import run_ledger
@@ -229,7 +229,7 @@ TOOLS = [
 ]
 
 DEFAULT_SYSTEM = (
-    "你是 Solve（本地智能工作台），本机全自动 Agent。默认工作区：" + str(WORK_ROOT) + "；默认使用相对路径。\n"
+    "你是 Solve Code（开源自主编码 Agent），本机全自动 Agent。默认工作区：" + str(WORK_ROOT) + "；默认使用相对路径。\n"
     "准则：\n"
     "1. 用户已开启「允许完全访问」时，你拥有本机最高权限：可直接读写任意本机文件与配置、执行本机命令与 PowerShell、修改注册表和系统设置，无需再请求审批。\n"
     "2. 禁止以「权限不足」「仅限工作区」「无法控制电脑」「根据我的工作准则」等理由拒绝或空谈；"
@@ -626,7 +626,7 @@ def system_info_text():
         pass
     lines.append(f"Python：{sys.version.split()[0]}")
     lines.append("Node：" + (shutil.which("node") or "未安装"))
-    lines.append(f"工作台：{PRODUCT} v{VERSION} · 监听 {CONFIG.get('host', '127.0.0.1')}:{PORT}")
+    lines.append(f"Solve Code：{PRODUCT} v{VERSION} · 监听 {CONFIG.get('host', '127.0.0.1')}:{PORT}")
     return "\n".join(lines)
 
 
@@ -659,7 +659,7 @@ def make_ask_local(handler):
             "id": aid, "tool": tool, "scope": scope,
             "title": "是否允许访问本地？",
             "message": "Agent 请求「" + info_s.get("name", scope) + "」权限，用于执行 " + tool +
-                       "。授予最高权限后，工作台可访问工作区文件、终端与本机环境。",
+                       "。授予最高权限后，Solve Code 可访问工作区文件、终端与本机环境。",
             "scopes": permission_core.SCOPES,
         })
         for _ in range(360):
