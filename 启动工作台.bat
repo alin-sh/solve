@@ -29,6 +29,18 @@ if errorlevel 1 (
     exit /b 1
 )
 
+rem Install Python dependencies (Pillow only)
+python -c "import PIL" >nul 2>nul
+if errorlevel 1 (
+    echo [Setup] Installing Python dependencies ^(Pillow^) ...
+    python -m pip install -r requirements.txt
+    if errorlevel 1 (
+        echo [ERROR] pip install failed. Please run manually: python -m pip install -r requirements.txt
+        pause
+        exit /b 1
+    )
+)
+
 echo [1/2] Checking local Ollama service ...
 curl -s --max-time 2 http://%WB_OLLAMA_HOST%/api/version >nul 2>&1
 if errorlevel 1 (

@@ -17,6 +17,11 @@ if ! command -v python3 >/dev/null 2>&1; then
   echo "[ERROR] Python 3.9+ not found." >&2; exit 1
 fi
 
+if ! python3 -c "import PIL" >/dev/null 2>&1; then
+  echo "[Setup] Installing Python dependencies (Pillow)..."
+  python3 -m pip install -r requirements.txt
+fi
+
 if ! curl -sf --max-time 2 "http://$WB_OLLAMA_HOST/api/version" >/dev/null 2>&1; then
   if command -v ollama >/dev/null 2>&1; then
     echo "[1/2] Starting Ollama..."

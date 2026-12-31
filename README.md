@@ -102,11 +102,14 @@
 ```
 Linux / macOS：`bash 启动工作台.sh`
 
-脚本自动检查 Python 与 Ollama，拉起服务并打开 `http://localhost:8090/`。零 API Key 即可使用。
+脚本会自动检查 Python、缺少 Pillow 时自动 `pip install -r requirements.txt`，再检查 Ollama，拉起服务并打开 `http://localhost:8090/`。零 API Key 即可使用。
 
 ### 方式二：手动运行
 
 ```bash
+# 环境要求：Python 3.9+；先装依赖（仅 Pillow 一个必需包）
+pip install -r requirements.txt
+
 python server.py
 ```
 
@@ -177,7 +180,7 @@ python tests/smoke_test.py --url http://localhost:8090 --token <WB_ACCESS_TOKEN>
 
 ```
 solve/
-├── server.py            # HTTP / SSE 服务与 Agent 主循环（零第三方依赖）
+├── server.py            # HTTP / SSE 服务与 Agent 主循环（运行时仅依赖 Pillow）
 ├── v5_core.py           # 索引 / 验证 / 检查点 / MCP / 规划 / 上下文压缩
 ├── rag_core.py          # 零 Key 混合语义检索引擎（BM25 + 向量 + 重排）
 ├── router_core.py       # 模型路由与故障分类

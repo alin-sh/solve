@@ -1,3 +1,6 @@
-# Solve Code v5.5 has ZERO third-party Python dependencies.
-# Requires Python 3.9+ standard library only.
-# This file exists for deployment tooling compatibility.
+# Solve Code v5.5 运行时依赖
+# 除图像处理需要 Pillow 外，其余功能全部基于 Python 3.9+ 标准库实现。
+Pillow>=10.0
+
+# 可选：视频抽帧 / 转码功能需要（不安装不影响启动与文本类功能）
+# imageio-ffmpeg>=0.4.9
